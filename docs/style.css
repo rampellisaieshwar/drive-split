@@ -52,6 +52,14 @@
 
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
-.header-actions { display: flex; align-items: center; gap: clamp(.6rem, 3vw, 1.5rem); }
-#theme-toggle { font: inherit; color: inherit; border: 1px solid currentColor; border-radius: 2rem; padding: .4rem .75rem; background: transparent; cursor: pointer; }
-#theme-toggle[aria-pressed="true"] { background: #203f46; color: #a0f5e9; }
+
+footer { flex-wrap: wrap; gap: 1.5rem; }
+#appearance { margin: 0; padding: 0; border: 0; }
+#appearance legend { margin: 0 0 .35rem .5rem; padding: 0; color: var(--muted); font-weight: 600; }
+.choices { display: inline-flex; gap: .15rem; padding: .25rem; border: 1px solid var(--border); border-radius: 2rem; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choices span { display: block; padding: .5rem .85rem; border-radius: 2rem; }
+.choices input:checked + span { background: var(--button); color: var(--button-ink); font-weight: 650; }
+.choices input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 540px) { #appearance { flex-basis: 100%; } }

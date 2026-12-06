@@ -1,25 +1,32 @@
 (() => {
   const key = "drive-split-theme";
   const root = document.documentElement;
-  const system = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function apply(choice) {
+    if (choice === "dark" || choice === "light") root.dataset.theme = choice;
+    else delete root.dataset.theme;
+  }
+
   try {
-    const saved = localStorage.getItem(key);
-    if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+    apply(localStorage.getItem(key));
   } catch {
-    // The switch also works when storage is unavailable.
+    // System appearance works without storage.
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const button = document.getElementById("theme-toggle");
-    const isDark = () => (root.dataset.theme ?? (system.matches ? "dark" : "light")) === "dark";
-    const refresh = () => button.setAttribute("aria-pressed", String(isDark()));
-    button.addEventListener("click", () => {
-      root.dataset.theme = isDark() ? "light" : "dark";
-      try { localStorage.setItem(key, root.dataset.theme); } catch {}
-      refresh();
+    const picker = document.getElementById("appearance");
+    const choice = root.dataset.theme || "system";
+    picker.querySelector('input[value="' + choice + '"]').checked = true;
+    picker.addEventListener("change", (event) => {
+      const selected = event.target.value;
+      apply(selected);
+      try {
+        if (selected === "system") localStorage.removeItem(key);
+        else localStorage.setItem(key, selected);
+      } catch {
+        // Apply the choice for this visit when storage is unavailable.
+      }
     });
-    system.addEventListener("change", refresh);
-    refresh();
-    button.hidden = false;
+    picker.hidden = false;
   });
 })();
